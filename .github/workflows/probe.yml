@@ -1,0 +1,12 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p15:
+    runs-on: macos-15
+    steps:
+      - run: |
+          sw_vers
+          ls /Applications | grep -i xcode || true
+          xcodebuild -version || true
+          xcodebuild -showsdks | grep -i iphone || true
+          sysctl -n hw.ncpu
